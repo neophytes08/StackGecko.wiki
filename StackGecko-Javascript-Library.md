@@ -19,13 +19,13 @@ A Javascript library for GeckoRest API.
 
 ### **Initialization**
 
-Initialize first the library by using this syntax:
+>Initialize first the library by using this syntax:
    
 ```
 GeckoRest.init('<stackgecko_id>');
 ```
 
-After initializing the library, you can now use the following functions:
+>After initializing the library, you can now use the following functions:
 
 ### REGISTER
    
@@ -40,7 +40,7 @@ GeckoREST.register(endpoint, email, password)
 ````
 
 | Parameters       | Description       | Required |
-| ----------------:|------------------:|---------:|
+| -----------------|-------------------|---------:|
 | endpoint         | Database Table    |true      | 
 | email            | Email             |true      |
 | password         | Password          |true      |
@@ -58,7 +58,7 @@ GeckoREST.signin(endpoint, email, password)
     });
 ```
 | Parameters       | Description       | Required |
-| ----------------:|------------------:|---------:|
+| -----------------|-------------------|---------:|
 | endpoint         | Database Table    |true      | 
 | email            | Email             |true      |
 | password         | Password          |true      |
@@ -89,11 +89,10 @@ GeckoREST.list(endpoint, [query], [options])
 ```
 
 | Parameters       | Description         | Required |
-| ----------------:|--------------------:|---------:|
+| -----------------|---------------------|---------:|
 | endpoint         | Database Table      |true      | 
 | query(optional)  | Filters             |false     |
 | options(optional)| HTTP request headers|false     |
-
 
 ### GET BY ID
 
@@ -108,7 +107,7 @@ GeckoREST.fetch(endpoint, id, [options])
 ```
 
 | Parameters       | Description         | Required |
-| ----------------:|--------------------:|---------:|
+| -----------------|---------------------|---------:|
 | endpoint         | Database Table      |true      | 
 | id               | ID                  |true      |
 | options(optional)| HTTP request headers|false     |
@@ -126,7 +125,7 @@ GeckoREST.create(endpoint, data, [options])
 ```
 
 | Parameters       | Description          | Required |
-| ----------------:|---------------------:|---------:|
+| -----------------|----------------------|---------:|
 | endpoint         | Database Table       |true      | 
 | data             | Data Object to Create|true      |
 | options(optional)| HTTP request headers |false     |
@@ -144,7 +143,7 @@ GeckoREST.update(endpoint, id, data, [options])
 ```
 
 | Parameters       | Description          | Required |
-| ----------------:|---------------------:|---------:|
+| -----------------|----------------------|---------:|
 | endpoint         | Database Table       |true      | 
 | data             | Data Object to Update|true      |
 | id               | id                   |true      |
@@ -163,10 +162,40 @@ GeckoREST.delete(endpoint, id)
 ```
 
 | Parameters       | Description          | Required |
-| ----------------:|---------------------:|---------:|
+| -----------------|----------------------|---------:|
 | endpoint         | Database Table       |true      | 
 | id               | id                   |true      |
 
+## Parameter Values
 
+### QUERIES
 
+These are filters for retrieving data 
 
+| Filter   | Description                                                                         |
+| ---------|-------------------------------------------------------------------------------------|
+| from     | (integer) default 0. This is the starting index of the matching records to return.  |
+| size     | (integer) default 20. This is the maximum number of matching records to return.     |
+| sort     | (string) default dateCreated. This is the field to sort by.                         |
+| order    | (string) default desc. This is the order to sort by and accepts only “asc” or “desc”.|
+| *_lt     | e.g.( age_lt=7 )This will find resources where age is less than 7.                  |
+| *_lte    | e.g.(age_lte=7) will find resources where age is less than or equal to 7.           |
+| *_gt     | e.g.(age_gt=7) will find resources where age is greater than 7.                     |
+| *_gte    | e.g.(age_gte=7) will find resources where age is greater than or equal to 7.        |
+| *        | For datatypes like boolean, integer, number and unanazlyed strings, this will return exact values.|
+|          | For datatype string and analyzed, this will perform a full-text search.|
+
+### OPTIONS
+
+>You can use Authorization header if your resource is set to "private". Format will be:
+>
+```
+'Authorization' : 'Bearer ' + <token>
+```
+>This is an example of setting headers from options variable:
+```
+var token = window.localStorage.getItem('token');
+var options = {
+		'Authorization': 'Bearer ' + token					
+}
+```
