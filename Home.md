@@ -1,5 +1,3 @@
-# **Black Neck**
-
 # **GeckoRest Library**
 
 A Javascript library for GeckoRest API. 
