@@ -12,7 +12,7 @@ A Javascript library for GeckoRest API.
 ## **Installation**
 * **Manual** : download latest from <a href="google.com">here</a>
 
-```    
+```html    
 <script src="jquery.min.js"></script> <!-- GeckoRest is dependent on Jquery library-->
 <script src="geckorest.js"></script> 
 ```
@@ -45,7 +45,19 @@ GeckoREST.register(endpoint, email, password)
 | endpoint         | Database Table    |true      | 
 | email            | Email             |true      |
 | password         | Password          |true      |
-  
+<br />
+**Response**
+```html
+{
+  data : {
+           dateCreated:     <DATE_CREATED>,
+           id:              <USER_ID>  
+         },
+  status :                  <HTTP RESPONSE>,   <!-- e.g( "201" ) -->
+  statusText :              <STATUS>   <!-- e.g( "Created" ) -->
+}
+```  
+
 <br /><br />  
 ### SIGNIN
 
@@ -63,7 +75,18 @@ GeckoREST.signin(endpoint, email, password)
 | endpoint         | Database Table    |true      | 
 | email            | Email             |true      |
 | password         | Password          |true      |
-
+<br />
+**Response**
+```html
+{
+  data : {
+           jwt:             <JSON_WEB_TOKEN>,
+           id:              <USER_ID>  
+         },
+  status :                  <HTTP RESPONSE>,   <!-- e.g( "200" ) -->
+  statusText :              <STATUS>   <!-- e.g( "OK" ) -->
+}
+```  
 
 >Signin function will response with 'id' and 'jwt' (jsonwebtoken). This jwt or access token will be the one to interact your apis as well as authentication in certain resource. Jwt will be stored in local storage as token. You can access it by using `window.localStorage.getItem('token')`.
 
@@ -95,6 +118,16 @@ GeckoREST.list(endpoint, [query], [options])
 | query(optional)  | Filters             |false     |
 | options(optional)| HTTP request headers|false     |
 
+<br />
+**Response**
+```html
+{
+  data :        [OBJECT_LIST],
+  status :      <HTTP RESPONSE>,   <!-- e.g( "200" ) -->
+  statusText :  <STATUS>   <!-- e.g( "OK" ) -->
+}
+```  
+
 <br /><br />
 ### GET BY ID
 
@@ -113,6 +146,17 @@ GeckoREST.fetch(endpoint, id, [options])
 | endpoint         | Database Table      |true      | 
 | id               | ID                  |true      |
 | options(optional)| HTTP request headers|false     |
+
+
+<br />
+**Response**
+```html
+{
+  data :        [OBJECT_DATA],
+  status :      <HTTP RESPONSE>,   <!-- e.g( "200" ) -->
+  statusText :  <STATUS>   <!-- e.g( "OK" ) -->
+}
+``` 
 
 <br /><br />
 ### CREATE
@@ -133,6 +177,20 @@ GeckoREST.create(endpoint, data, [options])
 | data             | Data Object to Create|true      |
 | options(optional)| HTTP request headers |false     |
 
+<br />
+**Response**
+```html
+{
+  data : {
+           dateCreated:     <DATE_CREATED>,
+           id:              <ID>  
+         },
+  status :                  <HTTP RESPONSE>,   <!-- e.g( "201" ) -->
+  statusText :              <STATUS>   <!-- e.g( "Created" ) -->
+}
+```  
+
+
 <br /><br />
 ### UPDATE
 
@@ -152,6 +210,18 @@ GeckoREST.update(endpoint, id, data, [options])
 | data             | Data Object to Update|true      |
 | id               | id                   |true      |
 | options(optional)| HTTP request headers |false     |
+<br />
+**Response**
+```html
+{
+  data : {
+           dateCreated:     <DATE_CREATED>,
+           id:              <ID>  
+         },
+  status :                  <HTTP RESPONSE>,   <!-- e.g( "201" ) -->
+  statusText :              <STATUS>   <!-- e.g( "Created" ) -->
+}
+```  
 
 <br /><br />
 ### DELETE
@@ -170,6 +240,15 @@ GeckoREST.delete(endpoint, id)
 | -----------------|----------------------|---------:|
 | endpoint         | Database Table       |true      | 
 | id               | id                   |true      |
+
+<br />
+**Response**
+```html
+{
+  status :                  <HTTP RESPONSE>,   <!-- e.g( "200" ) -->
+  statusText :              <STATUS>   <!-- e.g( "OK" ) -->
+}
+```  
 
 <br /><br />
 ## Parameter Values
